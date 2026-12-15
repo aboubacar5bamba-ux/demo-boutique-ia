@@ -13,370 +13,444 @@
       background-color: #09090B;
       color: #F4F4F5;
     }
-    /* Custom scrollbar pour le chat */
-    #chatBox::-webkit-scrollbar {
-      width: 5px;
-    }
-    #chatBox::-webkit-scrollbar-thumb {
-      background: #27272A;
-      border-radius: 4px;
-    }
+    #chatBox::-webkit-scrollbar { width: 5px; }
+    #chatBox::-webkit-scrollbar-thumb { background: #27272A; border-radius: 4px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="antialiased pb-24">
+<body class="antialiased pb-28">
 
   <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-white/10">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-amber-500 text-black font-extrabold flex items-center justify-center">
-          AS
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-black font-extrabold flex items-center justify-center text-sm" id="shopInitials">AS</div>
         <div>
-          <span class="font-extrabold text-base tracking-tight text-white block leading-none">ABIDJAN STYLE</span>
-          <span class="text-[10px] text-amber-400 font-semibold uppercase tracking-wider">Démo Boutique + IA Multimédia</span>
+          <span class="font-extrabold text-white tracking-tight block leading-none" id="shopNameHeader">ABIDJAN STYLE</span>
+          <span class="text-[10px] text-emerald-400 uppercase tracking-wider font-semibold">● IA Vendeuse Active 24h/24</span>
         </div>
       </div>
-      <button onclick="openAiChat()" class="bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-lg shadow-emerald-500/20">
-        <i data-lucide="bot" class="w-4 h-4"></i>
-        <span>Tester le Robot IA</span>
-      </button>
+      <div class="flex items-center gap-2">
+        <button onclick="openDemoCustomModal()" class="hidden sm:flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 text-xs font-semibold px-3 py-2 rounded-full transition">
+          <i data-lucide="sliders" class="w-3.5 h-3.5 text-amber-400"></i> Personnaliser démo
+        </button>
+        <button onclick="toggleChat(true)" class="bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition shadow-lg shadow-emerald-500/20">
+          <i data-lucide="bot" class="w-4 h-4"></i> Tester l'IA
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="max-w-5xl mx-auto px-4 pt-8 pb-10">
-    <div class="bg-gradient-to-br from-[#141418] to-[#0E0E11] border border-white/10 rounded-3xl p-6 sm:p-10">
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold mb-4">
+  <!-- HERO SECTION -->
+  <section class="max-w-5xl mx-auto px-4 pt-8 pb-6">
+    <div class="rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950/30 border border-white/10 p-6 sm:p-10 relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-4">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Assistant IA actif 24h/24 • Photos & Vidéos incluses
-      </span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
-        Commandez en 30 secondes, notre <span class="text-amber-400">Assistant IA</span> s'occupe de tout.
+        Vendeur IA + Catalogue + Commande WhatsApp Automatique
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight max-w-2xl">
+        Transformez vos visiteurs en <span class="text-amber-400">commandes WhatsApp prêtes à livrer</span> en 30 secondes.
       </h1>
-      <p class="text-gray-400 mt-3 text-sm sm:text-base max-w-2xl">
-        Demandez les photos d'un article, une vidéo de présentation, les tailles ou le tarif de livraison à Abidjan : le robot répond instantanément et prépare la commande WhatsApp.
+      <p class="text-gray-400 text-sm sm:text-base mt-3 max-w-xl leading-relaxed">
+        Plus besoin de répéter les prix, les tailles ou les tarifs de livraison toute la journée. L'IA montre les photos, envoie les vidéos réelles et prépare le bon de commande.
       </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <button onclick="openAiChat()" class="bg-amber-500 hover:bg-amber-400 text-black font-extrabold px-5 py-3.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer">
-          <i data-lucide="message-square" class="w-4 h-4"></i>
-          <span>Discuter avec l'IA maintenant</span>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <button onclick="toggleChat(true)" class="bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm px-5 py-3 rounded-xl flex items-center gap-2 transition shadow-lg shadow-amber-500/20">
+          <i data-lucide="message-square" class="w-4 h-4"></i> Discuter avec l'IA maintenant
         </button>
-        <a href="#catalogue" class="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold px-5 py-3.5 rounded-2xl text-sm">
+        <a href="#catalogue" class="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm px-5 py-3 rounded-xl transition">
           Voir le catalogue
         </a>
+        <button onclick="openDemoCustomModal()" class="sm:hidden bg-white/5 hover:bg-white/10 border border-white/10 text-amber-400 font-semibold text-xs px-4 py-3 rounded-xl flex items-center gap-1.5 transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tester avec le nom de ma boutique
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- CATALOGUE EXEMPLE -->
+  <!-- CATALOGUE INTERACTIF -->
   <section id="catalogue" class="max-w-5xl mx-auto px-4 py-4">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-white">Articles disponibles (Démo)</h2>
-      <span class="text-xs text-gray-400">Cliquez pour tester le robot</span>
+    <div class="flex items-center justify-between mb-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Articles en stock</h2>
+        <p class="text-xs text-gray-400">Choisissez une taille et votre commune pour commander en 1 clic</p>
+      </div>
+      <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-semibold">Livraison Abidjan 24h</span>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-      
-      <!-- Produit 1 -->
-      <div class="bg-[#121216] border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between">
+    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- SIMULATEUR VENDEUR (ARGUMENT CLOSING) -->
+  <section class="max-w-5xl mx-auto px-4 py-8">
+    <div class="rounded-3xl bg-zinc-900/90 border border-white/10 p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
         <div>
-          <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=600&q=80" alt="Ensemble Streetwear" class="w-full h-44 object-cover" />
-          <div class="p-5 pb-0">
-            <span class="text-[11px] font-bold text-emerald-400 uppercase">En stock • M, L, XL</span>
-            <h3 class="font-bold text-white text-lg mt-1">Ensemble Streetwear</h3>
-            <p class="text-xs text-gray-400 mt-1">Coton épais premium, coupe moderne.</p>
-          </div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-amber-400">Espace E-Commerçant</span>
+          <h3 class="text-xl font-extrabold text-white mt-0.5">Combien de temps et de ventes perdez-vous chaque semaine ?</h3>
         </div>
-        <div class="p-5 pt-4 mt-4 border-t border-white/10 flex items-center justify-between">
-          <span class="font-extrabold text-lg text-white">15 000 FCFA</span>
-          <button onclick="askProduct('Ensemble Streetwear à 15 000 FCFA')" class="bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer">
-            Commander
-          </button>
-        </div>
+        <button onclick="openDemoCustomModal()" class="self-start sm:self-auto text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 font-bold px-3.5 py-2 rounded-xl transition">
+          Simuler ma boutique →
+        </button>
       </div>
 
-      <!-- Produit 2 -->
-      <div class="bg-[#121216] border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between">
-        <div>
-          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Sneakers Urban Sport" class="w-full h-44 object-cover" />
-          <div class="p-5 pb-0">
-            <span class="text-[11px] font-bold text-emerald-400 uppercase">Pointures 40 à 45</span>
-            <h3 class="font-bold text-white text-lg mt-1">Sneakers Urban Sport</h3>
-            <p class="text-xs text-gray-400 mt-1">Confort léger, finitions soignées.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="bg-black/40 border border-white/5 rounded-2xl p-5">
+          <div class="flex justify-between text-sm font-semibold mb-2">
+            <span class="text-gray-300">Messages clients reçus / jour :</span>
+            <span class="text-amber-400 font-extrabold text-base" id="msgCountLabel">45 messages / jour</span>
+          </div>
+          <input type="range" id="msgSlider" min="10" max="150" step="5" value="45" oninput="updateROI()" class="w-full accent-amber-500 cursor-pointer my-2">
+          <div class="flex justify-between text-[11px] text-gray-500">
+            <span>10/jour (Débutant)</span>
+            <span>75/jour (Actif)</span>
+            <span>150/jour (Gros volume)</span>
           </div>
         </div>
-        <div class="p-5 pt-4 mt-4 border-t border-white/10 flex items-center justify-between">
-          <span class="font-extrabold text-lg text-white">18 000 FCFA</span>
-          <button onclick="askProduct('Sneakers Urban Sport à 18 000 FCFA')" class="bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer">
-            Commander
-          </button>
-        </div>
-      </div>
 
-      <!-- Produit 3 -->
-      <div class="bg-[#121216] border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between">
-        <div>
-          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80" alt="Sacoche Bandoulière" class="w-full h-44 object-cover" />
-          <div class="p-5 pb-0">
-            <span class="text-[11px] font-bold text-emerald-400 uppercase">Noir / Marron</span>
-            <h3 class="font-bold text-white text-lg mt-1">Sacoche Bandoulière</h3>
-            <p class="text-xs text-gray-400 mt-1">Idéale sorties et usage quotidien.</p>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-4">
+            <p class="text-xs text-gray-400">Temps libéré / mois</p>
+            <p class="text-2xl font-extrabold text-white mt-1" id="hoursSaved">45 h</p>
+            <p class="text-[11px] text-emerald-400 mt-1">Réponses auto 24h/24</p>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-2xl p-4">
+            <p class="text-xs text-gray-400">Ventes récupérées / mois</p>
+            <p class="text-2xl font-extrabold text-amber-400 mt-1" id="salesSaved">+27 ventes</p>
+            <p class="text-[11px] text-gray-400 mt-1">Clients traités sans attente</p>
           </div>
         </div>
-        <div class="p-5 pt-4 mt-4 border-t border-white/10 flex items-center justify-between">
-          <span class="font-extrabold text-lg text-white">10 000 FCFA</span>
-          <button onclick="askProduct('Sacoche Bandoulière à 10 000 FCFA')" class="bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer">
-            Commander
-          </button>
-        </div>
       </div>
-
     </div>
   </section>
 
-  <!-- FENÊTRE DE CHAT IA (STYLE WHATSAPP + IMAGES & VIDÉOS) -->
-  <div id="aiModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full sm:max-w-md bg-[#111115] border border-white/15 rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col h-[88vh] sm:h-[640px] shadow-2xl">
+  <!-- BOUTON FLOTTANT IA -->
+  <button onclick="toggleChat(true)" class="fixed bottom-5 right-5 z-40 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs sm:text-sm px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-500/30 flex items-center gap-2 transition transform hover:scale-105">
+    <span class="w-2.5 h-2.5 rounded-full bg-black animate-ping"></span>
+    <span>Parler à l'Assistant IA</span>
+  </button>
+
+  <!-- MODAL PERSONNALISATION RAPIDE POUR PROSPECT -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-white/15 rounded-3xl max-w-md w-full p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-extrabold text-white text-lg">Tester avec votre boutique</h3>
+        <button onclick="closeDemoCustomModal()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-gray-400 mb-4">Entrez le nom d'une boutique et son numéro WhatsApp : toute la démo et les commandes s'adapteront instantanément.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-gray-300 block mb-1">Nom de la boutique</label>
+          <input type="text" id="customShopInput" placeholder="Ex: COCODY LUXE STORE" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-300 block mb-1">Numéro WhatsApp de réception (avec 225)</label>
+          <input type="text" id="customPhoneInput" placeholder="Ex: 2250708498044" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+        </div>
+      </div>
+      <div class="flex gap-2 mt-5">
+        <button onclick="applyCustomShop()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm py-3 rounded-xl transition">Appliquer maintenant</button>
+        <button onclick="closeDemoCustomModal()" class="bg-white/5 text-gray-300 font-semibold text-sm px-4 py-3 rounded-xl">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FENETRE CHAT ASSISTANT IA -->
+  <div id="chatDrawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-zinc-950 border border-white/15 w-full sm:max-w-md h-[90vh] sm:h-[620px] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
       
-      <!-- Top Bar WhatsApp Style -->
-      <div class="bg-[#1A1A22] px-4 py-3.5 border-b border-white/10 flex items-center justify-between">
+      <!-- Chat Header -->
+      <div class="bg-zinc-900 border-b border-white/10 px-4 py-3.5 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-emerald-500 text-black font-extrabold flex items-center justify-center">
-            IA
-          </div>
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-extrabold">IA</div>
           <div>
-            <div class="text-sm font-bold text-white flex items-center gap-1.5">
-              <span>Vendeuse IA • Abidjan Style</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-            </div>
-            <div id="typingStatus" class="text-[11px] text-emerald-400">En ligne • Répond en 2 sec</div>
+            <h4 class="font-bold text-white text-sm" id="chatShopTitle">Assistant ABIDJAN STYLE</h4>
+            <p class="text-[11px] text-emerald-400" id="typingStatus">En ligne • Répond en 1 sec</p>
           </div>
         </div>
-        <button onclick="closeAiChat()" class="text-gray-400 hover:text-white p-1.5 cursor-pointer" aria-label="Fermer">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="toggleChat(false)" class="p-2 rounded-full bg-white/5 hover:bg-white/10 text-gray-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <!-- Zone de Messages -->
-      <div id="chatBox" class="flex-1 p-4 space-y-3 overflow-y-auto bg-[#0B0B0E] text-sm">
-        <div class="bg-[#181820] text-gray-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[85%] leading-relaxed">
-          Bonjour 👋 Bienvenue chez <strong>Abidjan Style</strong> ! Demandez-moi les <strong>photos</strong>, une <strong>vidéo</strong> d'un article ou le prix de livraison vers votre commune.
-        </div>
-      </div>
+      <!-- Messages -->
+      <div id="chatBox" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
 
-      <!-- Boutons rapides (incluant Photo & Vidéo) -->
-      <div class="px-3 py-2 bg-[#111115] border-t border-white/5 flex gap-2 overflow-x-auto text-xs">
-        <button onclick="quickMsg('Montre-moi la photo des Sneakers')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold cursor-pointer">
-          📸 Photo Sneakers
-        </button>
-        <button onclick="quickMsg('Fais voir une vidéo de présentation')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 font-semibold cursor-pointer">
-          🎥 Vidéo Démo
-        </button>
-        <button onclick="quickMsg('C\'est combien la livraison à Cocody ?')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300 cursor-pointer">
-          🛵 Livraison Cocody
-        </button>
-        <button onclick="quickMsg('On paie comment ?')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300 cursor-pointer">
-          💳 Paiement
-        </button>
+      <!-- Suggestions rapides -->
+      <div class="px-3 py-2 bg-zinc-900/60 border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="quickMsg('Montre la vidéo des sneakers')" class="shrink-0 text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 px-3 py-1.5 rounded-full">🎥 Vidéo Sneakers</button>
+        <button onclick="quickMsg('Photo de l\'ensemble lin')" class="shrink-0 text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 px-3 py-1.5 rounded-full">📸 Photo Ensemble</button>
+        <button onclick="quickMsg('Tarif livraison Yopougon et Cocody')" class="shrink-0 text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 px-3 py-1.5 rounded-full">🛵 Frais livraison</button>
+        <button onclick="quickMsg('Comment on paie ? Wave ou Cash ?')" class="shrink-0 text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 px-3 py-1.5 rounded-full">💳 Paiement</button>
       </div>
 
       <!-- Input -->
-      <form id="chatForm" class="p-3 bg-[#16161D] border-t border-white/10 flex items-center gap-2">
-        <input type="text" id="chatInput" placeholder="Ex: photo ensemble, livraison Yopougon..." autocomplete="off" class="flex-1 bg-[#09090B] border border-white/10 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
-        <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold p-2.5 rounded-xl cursor-pointer" aria-label="Envoyer">
+      <form id="chatForm" class="p-3 bg-zinc-900 border-t border-white/10 flex gap-2">
+        <input id="chatInput" type="text" placeholder="Écrivez (ex: prix sac, livraison Angré...)" class="flex-1 bg-black/70 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500" />
+        <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-4 rounded-xl flex items-center justify-center transition">
           <i data-lucide="send" class="w-4 h-4"></i>
         </button>
       </form>
     </div>
   </div>
 
-  <!-- BOUTON FLOTTANT BAS DE PAGE -->
-  <div class="fixed bottom-4 left-4 right-4 z-40 max-w-md mx-auto">
-    <button onclick="openAiChat()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3.5 px-5 rounded-2xl shadow-2xl shadow-emerald-500/25 flex items-center justify-center gap-2.5 cursor-pointer">
-      <i data-lucide="message-circle" class="w-5 h-5 fill-black"></i>
-      <span>Parler à l'Assistant IA de la boutique</span>
-    </button>
-  </div>
-
   <script>
-    lucide.createIcons();
+    let SHOP_NAME = "ABIDJAN STYLE SHOP";
+    let WHATSAPP_NUMBER = "2250502492782";
+    let lastProductContext = null;
 
-    // TON NUMÉRO WHATSAPP DE RÉCEPTION POUR LES TESTS
-    const SELLER_WHATSAPP = "2250502492782";
+    const ZONES = [
+      { name: "Yopougon", fee: 1000 },
+      { name: "Adjamé / Plateau", fee: 1500 },
+      { name: "Cocody / Angré / Riviera", fee: 1500 },
+      { name: "Marcory / Koumassi / Treichville", fee: 1500 },
+      { name: "Abobo / Anyama", fee: 2000 },
+      { name: "Port-Bouët / Gonzagueville", fee: 2000 },
+      { name: "Bingerville", fee: 2500 },
+      { name: "Grand-Bassam", fee: 3000 }
+    ];
 
-    const TARIFS_LIVRAISON = {
-      "yopougon": 1000, "adjamé": 1000, "adjame": 1000, "plateau": 1000,
-      "cocody": 1500, "abobo": 1500, "marcory": 1500, "koumassi": 1500, "treichville": 1500,
-      "port-bouët": 2000, "port-bouet": 2000, "bingerville": 2000, "anyama": 2000,
-      "bassam": 3000, "grand-bassam": 3000
-    };
-
-    const MEDIAS_CATALOGUE = {
-      ensemble: {
-        nom: "Ensemble Streetwear (15 000 FCFA)",
-        image: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=600&q=80",
-        desc: "Coton épais premium, disponible en tailles M, L et XL à <strong>15 000 FCFA</strong>."
+    const PRODUCTS = [
+      {
+        id: "ensemble",
+        name: "Ensemble Lin Premium",
+        price: 18000,
+        sizes: ["M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=80",
+        video: "https://assets.mixkit.co/videos/preview/mixkit-man-adjusting-his-suit-jacket-34421-large.mp4",
+        desc: "Tissu lin respirant coupe moderne, idéal pour Abidjan."
       },
-      sneakers: {
-        nom: "Sneakers Urban Sport (18 000 FCFA)",
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
-        desc: "Modèle léger et résistant, pointures 40 à 45 à <strong>18 000 FCFA</strong>."
+      {
+        id: "sneakers",
+        name: "Sneakers Air Runner",
+        price: 22000,
+        sizes: ["40", "41", "42", "43", "44", "45"],
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+        video: "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-person-tying-running-shoes-42466-large.mp4",
+        desc: "Semelle ultra-légère amortissante, confort quotidien."
       },
-      sacoche: {
-        nom: "Sacoche Bandoulière (10 000 FCFA)",
-        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80",
-        desc: "Finition soignée (Noir ou Marron), en stock à <strong>10 000 FCFA</strong>."
-      },
-      videoDemo: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-    };
+      {
+        id: "sac",
+        name: "Sac Matelassé Chic",
+        price: 15000,
+        sizes: ["Noir", "Marron", "Beige"],
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+        video: "https://assets.mixkit.co/videos/preview/mixkit-woman-walking-with-a-leather-handbag-41573-large.mp4",
+        desc: "Finition cuir grainé avec chaîne dorée, livré en coffret."
+      }
+    ];
 
-    let selectedArticle = "";
-
-    function openAiChat() {
-      const modal = document.getElementById("aiModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.getElementById("chatInput").focus();
+    function formatCFA(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
     }
 
-    function closeAiChat() {
-      const modal = document.getElementById("aiModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = PRODUCTS.map((p, idx) => `
+        <div class="bg-zinc-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-52 bg-black">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-black/75 backdrop-blur-md text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-full">En stock</span>
+              <button onclick="askProductMedia('${p.id}')" class="absolute bottom-3 right-3 bg-black/80 hover:bg-amber-500 hover:text-black text-white text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1 transition">
+                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Voir vidéo IA
+              </button>
+            </div>
+            <div class="p-4">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-extrabold text-white text-base">${p.name}</h3>
+                <span class="font-extrabold text-amber-400 text-sm shrink-0">${formatCFA(p.price)}</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">${p.desc}</p>
+
+              <div class="mt-3 space-y-2">
+                <div>
+                  <label class="text-[11px] text-gray-400 block mb-1">Taille / Variante :</label>
+                  <select id="size-${idx}" onchange="updateCardTotal(${idx})" class="w-full bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                    ${p.sizes.map(s => `<option value="${s}">${s}</option>`).join("")}
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] text-gray-400 block mb-1">Commune de livraison :</label>
+                  <select id="zone-${idx}" onchange="updateCardTotal(${idx})" class="w-full bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                    ${ZONES.map((z, zi) => `<option value="${zi}">${z.name} (+${formatCFA(z.fee)})</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 pt-0">
+            <div class="flex items-center justify-between text-xs bg-black/40 px-3 py-2 rounded-lg mb-2.5">
+              <span class="text-gray-400">Total à payer :</span>
+              <span class="font-extrabold text-white" id="total-${idx}">${formatCFA(p.price + ZONES[0].fee)}</span>
+            </div>
+            <button onclick="orderFromCard(${idx})" class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> Commander sur WhatsApp
+            </button>
+          </div>
+        </div>
+      `).join("");
+      lucide.createIcons();
     }
 
-    function askProduct(productName) {
-      selectedArticle = productName;
-      openAiChat();
-      quickMsg("Je veux commander : " + productName);
+    function updateCardTotal(idx) {
+      const p = PRODUCTS[idx];
+      const zIdx = document.getElementById(`zone-${idx}`).value;
+      const total = p.price + ZONES[zIdx].fee;
+      document.getElementById(`total-${idx}`).textContent = formatCFA(total);
     }
 
-    function addBubble(content, isUser = false, options = {}) {
-      const box = document.getElementById("chatBox");
-      const div = document.createElement("div");
+    function orderFromCard(idx) {
+      const p = PRODUCTS[idx];
+      const size = document.getElementById(`size-${idx}`).value;
+      const z = ZONES[document.getElementById(`zone-${idx}`).value];
+      const total = p.price + z.fee;
+      const msg = `Bonjour ${SHOP_NAME}, je souhaite commander :\n• Article : ${p.name} (${size})\n• Prix article : ${formatCFA(p.price)}\n• Livraison (${z.name}) : ${formatCFA(z.fee)}\n• Total : ${formatCFA(total)}\nMerci de me confirmer l'heure de passage du livreur.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
 
-      if (isUser) {
-        div.className = "bg-amber-500 text-black font-medium rounded-2xl rounded-tr-sm px-3.5 py-2.5 max-w-[82%] ml-auto";
-        div.textContent = content;
+    function askProductMedia(prodId) {
+      const p = PRODUCTS.find(x => x.id === prodId);
+      lastProductContext = p;
+      toggleChat(true);
+      quickMsg(`Je veux voir la vidéo et les détails de : ${p.name}`);
+    }
+
+    function updateROI() {
+      const val = parseInt(document.getElementById("msgSlider").value, 10);
+      document.getElementById("msgCountLabel").textContent = `${val} messages / jour`;
+      document.getElementById("hoursSaved").textContent = `${val} h`;
+      document.getElementById("salesSaved").textContent = `+${Math.round(val * 0.6)} ventes`;
+    }
+
+    function openDemoCustomModal() {
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+    function closeDemoCustomModal() {
+      document.getElementById("customModal").classList.add("hidden");
+    }
+    function applyCustomShop() {
+      const nameVal = document.getElementById("customShopInput").value.trim();
+      const phoneVal = document.getElementById("customPhoneInput").value.replace(/\D/g, "");
+      if (nameVal) {
+        SHOP_NAME = nameVal.toUpperCase();
+        document.getElementById("shopNameHeader").textContent = SHOP_NAME;
+        document.getElementById("chatShopTitle").textContent = `Assistant ${SHOP_NAME}`;
+        document.getElementById("shopInitials").textContent = SHOP_NAME.slice(0, 2);
+      }
+      if (phoneVal.length >= 8) {
+        WHATSAPP_NUMBER = phoneVal;
+      }
+      closeDemoCustomModal();
+      toggleChat(true);
+      addBubble(`Bonjour ! La démo est maintenant configurée pour *${SHOP_NAME}*. Testez une question client ci-dessous !`, false);
+    }
+
+    function toggleChat(open) {
+      const drawer = document.getElementById("chatDrawer");
+      if (open) {
+        drawer.classList.remove("hidden");
+        if (document.getElementById("chatBox").children.length === 0) {
+          addBubble(`Bienvenue chez ${SHOP_NAME} ! 👋 Je suis votre assistant disponible 24h/24.\n\nDemandez-moi une photo, une vidéo réelle d'un article ou le tarif de livraison dans votre commune.`, false);
+        }
       } else {
-        div.className = "bg-[#181820] text-gray-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[88%] space-y-2.5 leading-relaxed";
-        div.innerHTML = `<div>${content}</div>`;
+        drawer.classList.add("hidden");
+      }
+    }
 
-        // Affichage d'une image si présente
-        if (options.imageUrl) {
-          const img = document.createElement("img");
-          img.src = options.imageUrl;
-          img.alt = "Aperçu article";
-          img.className = "rounded-xl w-full max-h-48 object-cover border border-white/10";
-          div.appendChild(img);
-        }
+    function addBubble(text, isUser, extra = {}) {
+      const box = document.getElementById("chatBox");
+      const wrap = document.createElement("div");
+      wrap.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
 
-        // Affichage d'une vidéo si présente
-        if (options.videoUrl) {
-          const vid = document.createElement("video");
-          vid.src = options.videoUrl;
-          vid.controls = true;
-          vid.playsInline = true;
-          vid.className = "rounded-xl w-full max-h-52 bg-black border border-white/10";
-          div.appendChild(vid);
-        }
-
-        // Bouton de bascule vers WhatsApp
-        if (options.waText) {
-          const btn = document.createElement("a");
-          btn.href = `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(options.waText)}`;
-          btn.target = "_blank";
-          btn.rel = "noopener";
-          btn.className = "inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs px-3.5 py-2 rounded-xl";
-          btn.textContent = "Finaliser sur WhatsApp →";
-          div.appendChild(btn);
-        }
+      let mediaHTML = "";
+      if (extra.imageUrl) {
+        mediaHTML += `<img src="${extra.imageUrl}" class="rounded-xl mt-2 w-full max-h-44 object-cover border border-white/10" />`;
+      }
+      if (extra.videoUrl) {
+        mediaHTML += `<video src="${extra.videoUrl}" controls autoplay muted playsinline class="rounded-xl mt-2 w-full max-h-44 object-cover border border-white/10"></video>`;
+      }
+      if (extra.waText) {
+        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(extra.waText)}`;
+        mediaHTML += `<a href="${waLink}" target="_blank" class="mt-2.5 w-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">📲 Finaliser sur WhatsApp</a>`;
       }
 
-      box.appendChild(div);
+      wrap.innerHTML = `
+        <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 ${isUser ? "bg-amber-500 text-black font-semibold" : "bg-zinc-900 border border-white/10 text-gray-100"} whitespace-pre-line leading-relaxed">
+          ${text}
+          ${mediaHTML}
+        </div>
+      `;
+      box.appendChild(wrap);
       box.scrollTop = box.scrollHeight;
     }
 
-    function getSmartResponse(msg) {
-      const q = msg.toLowerCase();
+    function getSmartResponse(raw) {
+      const q = raw.toLowerCase();
 
-      // 1. Demande de vidéo
-      if (q.includes("vidéo") || q.includes("video")) {
+      // Détection produit
+      let prod = lastProductContext;
+      if (q.includes("sneaker") || q.includes("chaussure") || q.includes("basket") || q.includes("air")) prod = PRODUCTS[1];
+      else if (q.includes("ensemble") || q.includes("lin") || q.includes("habit") || q.includes("tenue")) prod = PRODUCTS[0];
+      else if (q.includes("sac") || q.includes("femme") || q.includes("matelass")) prod = PRODUCTS[2];
+      if (prod) lastProductContext = prod;
+
+      // Détection commune
+      const matchedZone = ZONES.find(z => z.name.toLowerCase().split(" / ").some(part => q.includes(part.slice(0, 5))));
+
+      // Cas 1 : Demande de vidéo ou photo
+      if (q.includes("video") || q.includes("vidéo") || q.includes("photo") || q.includes("image") || q.includes("voir")) {
+        const target = prod || PRODUCTS[1];
+        lastProductContext = target;
         return {
-          text: `Voici une courte <strong>vidéo de présentation</strong> de nos articles en boutique :`,
-          videoUrl: MEDIAS_CATALOGUE.videoDemo,
-          waText: `Bonjour ! J'ai vu la vidéo de présentation sur votre site et je souhaite commander.`
+          text: `Voici l'aperçu réel de notre *${target.name}* (${formatCFA(target.price)}).\nTailles/variantes dispo : ${target.sizes.join(", ")}.\n\nDans quelle commune souhaitez-vous être livré ?`,
+          imageUrl: q.includes("photo") && !q.includes("vid") ? target.image : null,
+          videoUrl: !q.includes("photo") || q.includes("vid") ? target.video : null,
+          waText: `Bonjour ${SHOP_NAME}, je suis intéressé par : ${target.name} (${formatCFA(target.price)}).`
         };
       }
 
-      // 2. Détection d'un produit (avec photo automatique)
-      if (q.includes("ensemble") || q.includes("streetwear") || q.includes("habit") || q.includes("vêtement")) {
-        selectedArticle = MEDIAS_CATALOGUE.ensemble.nom;
-        return {
-          text: `Voici la photo de l'<strong>Ensemble Streetwear</strong>. ${MEDIAS_CATALOGUE.ensemble.desc} Dans quelle commune souhaitez-vous être livré(e) ?`,
-          imageUrl: MEDIAS_CATALOGUE.ensemble.image,
-          waText: `Bonjour ! Je souhaite commander l'${MEDIAS_CATALOGUE.ensemble.nom}.`
-        };
-      }
-
-      if (q.includes("sneaker") || q.includes("chaussure") || q.includes("basket") || q.includes("43") || q.includes("42") || q.includes("44")) {
-        selectedArticle = MEDIAS_CATALOGUE.sneakers.nom;
-        return {
-          text: `Voici nos <strong>Sneakers Urban Sport</strong> ! ${MEDIAS_CATALOGUE.sneakers.desc} Quelle est votre commune à Abidjan pour la livraison ?`,
-          imageUrl: MEDIAS_CATALOGUE.sneakers.image,
-          waText: `Bonjour ! Je souhaite commander les ${MEDIAS_CATALOGUE.sneakers.nom}.`
-        };
-      }
-
-      if (q.includes("sac") || q.includes("sacoche")) {
-        selectedArticle = MEDIAS_CATALOGUE.sacoche.nom;
-        return {
-          text: `Voici un aperçu de la <strong>Sacoche Bandoulière</strong>. ${MEDIAS_CATALOGUE.sacoche.desc} Où devons-nous vous livrer ?`,
-          imageUrl: MEDIAS_CATALOGUE.sacoche.image,
-          waText: `Bonjour ! Je souhaite commander la ${MEDIAS_CATALOGUE.sacoche.nom}.`
-        };
-      }
-
-      // 3. Demande générique de photos
-      if (q.includes("photo") || q.includes("image") || q.includes("voir") || q.includes("catalogue")) {
-        return {
-          text: `Voici un aperçu de notre modèle phare (<strong>Sneakers Urban Sport - 18 000 FCFA</strong>). Vous pouvez aussi me demander la photo de l'<strong>Ensemble</strong> ou de la <strong>Sacoche</strong> !`,
-          imageUrl: MEDIAS_CATALOGUE.sneakers.image,
-          waText: `Bonjour ! Je souhaite recevoir plus de photos du catalogue.`
-        };
-      }
-
-      // 4. Détection commune de livraison
-      for (const [commune, prix] of Object.entries(TARIFS_LIVRAISON)) {
-        if (q.includes(commune)) {
-          const nomCommune = commune.charAt(0).toUpperCase() + commune.slice(1);
-          const commande = selectedArticle || "un article de la boutique";
+      // Cas 2 : Demande de livraison + commune précise
+      if (matchedZone) {
+        if (prod) {
+          const total = prod.price + matchedZone.fee;
           return {
-            text: `La livraison vers <strong>${nomCommune}</strong> coûte <strong>${prix.toLocaleString('fr-FR')} FCFA</strong>. Cliquez ci-dessous pour envoyer votre commande prête sur WhatsApp :`,
-            waText: `Bonjour ! Je commande : ${commande}.\n📍 Commune : ${nomCommune} (Livraison : ${prix} FCFA)\nMerci de me confirmer la disponibilité.`
+            text: `Livraison vers *${matchedZone.name}* : ${formatCFA(matchedZone.fee)} (en moins de 24h).\n\nRécapitulatif pour *${prod.name}* :\n• Article : ${formatCFA(prod.price)}\n• Livraison : ${formatCFA(matchedZone.fee)}\n• Total : *${formatCFA(total)}*`,
+            waText: `Bonjour ${SHOP_NAME}, je commande : ${prod.name} + Livraison ${matchedZone.name}. Total : ${formatCFA(total)}.`
           };
         }
-      }
-
-      // 5. Paiement
-      if (q.includes("paie") || q.includes("payer") || q.includes("wave") || q.includes("orange") || q.includes("cash")) {
         return {
-          text: `Vous pouvez régler <strong>cash à la livraison</strong> dès réception du colis, ou par <strong>Wave / Orange Money</strong>. Quel article voulez-vous réserver ?`
+          text: `La livraison vers *${matchedZone.name}* coûte *${formatCFA(matchedZone.fee)}* (paiement à la livraison possible).\nQuel article du catalogue vous intéresse ?`
         };
       }
 
-      // 6. Prix / tarifs généraux
-      if (q.includes("prix") || q.includes("combien") || q.includes("tarif") || q.includes("livraison")) {
+      // Cas 3 : Tarifs généraux livraison
+      if (q.includes("livraison") || q.includes("tarif") || q.includes("frais") || q.includes("commune")) {
         return {
-          text: `Nos articles : Ensemble (<strong>15 000F</strong>), Sneakers (<strong>18 000F</strong>), Sacoche (<strong>10 000F</strong>). Livraison entre <strong>1 000F et 3 000F</strong> selon votre commune. Dites-moi quel article vous voulez voir en photo !`
+          text: `Nos tarifs de livraison à Abidjan :\n• Yopougon : 1 000 FCFA\n• Cocody, Marcory, Koumassi, Treichville, Adjamé, Plateau : 1 500 FCFA\n• Abobo, Port-Bouët : 2 000 FCFA\n• Bingerville : 2 500 FCFA | Bassam : 3 000 FCFA\n\nIndiquez votre commune pour calculer votre total !`
         };
       }
 
-      // 7. Réponse par défaut
+      // Cas 4 : Paiement / dernier prix
+      if (q.includes("paie") || q.includes("wave") || q.includes("orange") || q.includes("cash") || q.includes("prix")) {
+        return {
+          text: `Nos prix sont fixes et étudiés au plus juste.\n\nModes de paiement acceptés :\n✅ Cash à la livraison (vous vérifiez le colis avant de payer)\n✅ Wave / Orange Money / MTN MoMo\n\nQuel article souhaitez-vous réserver ?`
+        };
+      }
+
+      // Cas 5 : Produit identifié sans mot-clé précis
+      if (prod) {
+        return {
+          text: `Le *${prod.name}* est bien disponible à *${formatCFA(prod.price)}*.\nVariantes en stock : ${prod.sizes.join(", ")}.\n\nVoulez-vous voir la vidéo réelle ou commander directement ?`,
+          imageUrl: prod.image,
+          waText: `Bonjour ${SHOP_NAME}, je souhaite commander le ${prod.name} (${formatCFA(prod.price)}).`
+        };
+      }
+
       return {
-        text: `Je note votre demande ! Dites-moi quel article vous voulez voir en <strong>photo</strong> ou en <strong>vidéo</strong>, ou indiquez votre commune à Abidjan pour calculer la livraison.`,
-        waText: `Bonjour ! J'ai une question : ${msg}`
+        text: `Je peux vous montrer nos articles en stock :\n1️⃣ Ensemble Lin Premium (18 000 FCFA)\n2️⃣ Sneakers Air Runner (22 000 FCFA)\n3️⃣ Sac Matelassé Chic (15 000 FCFA)\n\nÉcrivez le nom d'un article ou votre commune de livraison !`
       };
     }
 
@@ -385,7 +459,7 @@
       document.getElementById("chatForm").dispatchEvent(new Event("submit"));
     }
 
-    document.getElementById("chatForm").addEventListener("submit", function(e) {
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
@@ -404,9 +478,12 @@
           videoUrl: res.videoUrl,
           waText: res.waText
         });
-        status.textContent = "En ligne • Répond en 2 sec";
-      }, 400);
+        status.textContent = "En ligne • Répond en 1 sec";
+      }, 450);
     });
+
+    renderProducts();
+    lucide.createIcons();
   </script>
 </body>
 </html>
