@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABIDJAN STYLE SHOP | Boutique & Assistant IA WhatsApp</title>
+  <title>ABIDJAN STYLE SHOP | Boutique & Assistant IA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -19,275 +19,207 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="antialiased pb-28">
+<body class="antialiased pb-24">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-amber-500 text-black font-extrabold flex items-center justify-center text-sm" id="shopInitials">AS</div>
-        <div>
-          <span class="font-extrabold text-white tracking-tight block leading-none" id="shopNameHeader">ABIDJAN STYLE</span>
-          <span class="text-[10px] text-emerald-400 uppercase tracking-wider font-semibold">● IA Vendeuse Active 24h/24</span>
+  <!-- En-tête -->
+  <header class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div class="truncate">
+          <p id="brandTitle" class="font-bold text-sm sm:text-base tracking-tight truncate">ABIDJAN STYLE SHOP</p>
+          <p class="text-[11px] text-zinc-400 truncate">Livraison rapide Abidjan • Assistant IA</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="openDemoCustomModal()" class="hidden sm:flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 text-xs font-semibold px-3 py-2 rounded-full transition">
-          <i data-lucide="sliders" class="w-3.5 h-3.5 text-amber-400"></i> Personnaliser démo
-        </button>
-        <button onclick="toggleChat(true)" class="bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition shadow-lg shadow-emerald-500/20">
-          <i data-lucide="bot" class="w-4 h-4"></i> Tester l'IA
-        </button>
-      </div>
+
+      <button onclick="openConfigModal()" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-xs font-medium text-zinc-200 flex items-center gap-1.5 shrink-0">
+        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span>Personnaliser</span>
+      </button>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="max-w-5xl mx-auto px-4 pt-8 pb-6">
-    <div class="rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950/30 border border-white/10 p-6 sm:p-10 relative overflow-hidden">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-4">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Vendeur IA + Catalogue + Commande WhatsApp Automatique
-      </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight max-w-2xl">
-        Transformez vos visiteurs en <span class="text-amber-400">commandes WhatsApp prêtes à livrer</span> en 30 secondes.
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- Hero -->
+    <section class="rounded-2xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950/30 border border-white/10 p-5 sm:p-8">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-3">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Abidjan • Cocody, Yopougon, Marcory, Plateau
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+        Vos articles tendance commandés en <span class="text-emerald-400">30 secondes</span> sur WhatsApp.
       </h1>
-      <p class="text-gray-400 text-sm sm:text-base mt-3 max-w-xl leading-relaxed">
-        Plus besoin de répéter les prix, les tailles ou les tarifs de livraison toute la journée. L'IA montre les photos, envoie les vidéos réelles et prépare le bon de commande.
+      <p class="text-zinc-400 text-sm sm:text-base mt-2.5 max-w-2xl">
+        Choisissez un article, vérifiez les tarifs de livraison par commune ou discutez directement avec l'assistant <span id="heroBrandName" class="text-zinc-200 font-semibold">ABIDJAN STYLE SHOP</span>.
       </p>
-      <div class="flex flex-wrap gap-3 mt-6">
-        <button onclick="toggleChat(true)" class="bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm px-5 py-3 rounded-xl flex items-center gap-2 transition shadow-lg shadow-amber-500/20">
-          <i data-lucide="message-square" class="w-4 h-4"></i> Discuter avec l'IA maintenant
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button onclick="openChat('Bonjour ! Je souhaite voir vos articles disponibles.')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm flex items-center gap-2 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Parler à l'Assistant IA</span>
         </button>
-        <a href="#catalogue" class="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm px-5 py-3 rounded-xl transition">
+        <a href="#catalogue" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-semibold text-sm transition">
           Voir le catalogue
         </a>
-        <button onclick="openDemoCustomModal()" class="sm:hidden bg-white/5 hover:bg-white/10 border border-white/10 text-amber-400 font-semibold text-xs px-4 py-3 rounded-xl flex items-center gap-1.5 transition">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tester avec le nom de ma boutique
-        </button>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CATALOGUE INTERACTIF -->
-  <section id="catalogue" class="max-w-5xl mx-auto px-4 py-4">
-    <div class="flex items-center justify-between mb-5">
-      <div>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Articles en stock</h2>
-        <p class="text-xs text-gray-400">Choisissez une taille et votre commune pour commander en 1 clic</p>
-      </div>
-      <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-semibold">Livraison Abidjan 24h</span>
-    </div>
-
-    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-  </section>
-
-  <!-- SIMULATEUR VENDEUR (ARGUMENT CLOSING) -->
-  <section class="max-w-5xl mx-auto px-4 py-8">
-    <div class="rounded-3xl bg-zinc-900/90 border border-white/10 p-6 sm:p-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-        <div>
-          <span class="text-[11px] uppercase tracking-wider font-bold text-amber-400">Espace E-Commerçant</span>
-          <h3 class="text-xl font-extrabold text-white mt-0.5">Combien de temps et de ventes perdez-vous chaque semaine ?</h3>
-        </div>
-        <button onclick="openDemoCustomModal()" class="self-start sm:self-auto text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 font-bold px-3.5 py-2 rounded-xl transition">
-          Simuler ma boutique →
-        </button>
+    <!-- Catalogue nouveaux articles -->
+    <section id="catalogue" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold">Nouveaux articles en stock</h2>
+        <span class="text-xs text-zinc-400">4 articles sélectionnés</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-        <div class="bg-black/40 border border-white/5 rounded-2xl p-5">
-          <div class="flex justify-between text-sm font-semibold mb-2">
-            <span class="text-gray-300">Messages clients reçus / jour :</span>
-            <span class="text-amber-400 font-extrabold text-base" id="msgCountLabel">45 messages / jour</span>
-          </div>
-          <input type="range" id="msgSlider" min="10" max="150" step="5" value="45" oninput="updateROI()" class="w-full accent-amber-500 cursor-pointer my-2">
-          <div class="flex justify-between text-[11px] text-gray-500">
-            <span>10/jour (Débutant)</span>
-            <span>75/jour (Actif)</span>
-            <span>150/jour (Gros volume)</span>
-          </div>
-        </div>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div class="bg-black/40 border border-white/10 rounded-2xl p-4">
-            <p class="text-xs text-gray-400">Temps libéré / mois</p>
-            <p class="text-2xl font-extrabold text-white mt-1" id="hoursSaved">45 h</p>
-            <p class="text-[11px] text-emerald-400 mt-1">Réponses auto 24h/24</p>
-          </div>
-          <div class="bg-black/40 border border-white/10 rounded-2xl p-4">
-            <p class="text-xs text-gray-400">Ventes récupérées / mois</p>
-            <p class="text-2xl font-extrabold text-amber-400 mt-1" id="salesSaved">+27 ventes</p>
-            <p class="text-[11px] text-gray-400 mt-1">Clients traités sans attente</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  </main>
 
-  <!-- BOUTON FLOTTANT IA -->
-  <button onclick="toggleChat(true)" class="fixed bottom-5 right-5 z-40 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs sm:text-sm px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-500/30 flex items-center gap-2 transition transform hover:scale-105">
-    <span class="w-2.5 h-2.5 rounded-full bg-black animate-ping"></span>
-    <span>Parler à l'Assistant IA</span>
+  <!-- Bouton flottant chat -->
+  <button onclick="openChat()" class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm shadow-xl shadow-emerald-500/20 flex items-center gap-2">
+    <i data-lucide="bot" class="w-5 h-5"></i>
+    <span>Assistant IA</span>
   </button>
 
-  <!-- MODAL PERSONNALISATION RAPIDE POUR PROSPECT -->
-  <div id="customModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-white/15 rounded-3xl max-w-md w-full p-6">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-extrabold text-white text-lg">Tester avec votre boutique</h3>
-        <button onclick="closeDemoCustomModal()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <p class="text-xs text-gray-400 mb-4">Entrez le nom d'une boutique et son numéro WhatsApp : toute la démo et les commandes s'adapteront instantanément.</p>
-      <div class="space-y-3">
-        <div>
-          <label class="text-xs font-semibold text-gray-300 block mb-1">Nom de la boutique</label>
-          <input type="text" id="customShopInput" placeholder="Ex: COCODY LUXE STORE" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-gray-300 block mb-1">Numéro WhatsApp de réception (avec 225)</label>
-          <input type="text" id="customPhoneInput" placeholder="Ex: 2250708498044" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-        </div>
-      </div>
-      <div class="flex gap-2 mt-5">
-        <button onclick="applyCustomShop()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm py-3 rounded-xl transition">Appliquer maintenant</button>
-        <button onclick="closeDemoCustomModal()" class="bg-white/5 text-gray-300 font-semibold text-sm px-4 py-3 rounded-xl">Annuler</button>
-      </div>
-    </div>
-  </div>
+  <!-- Fenêtre Chat -->
+  <div id="chatModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg bg-zinc-950 border border-white/10 sm:rounded-2xl rounded-t-2xl overflow-hidden flex flex-col h-[86vh] sm:h-[640px]">
 
-  <!-- FENETRE CHAT ASSISTANT IA -->
-  <div id="chatDrawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-zinc-950 border border-white/15 w-full sm:max-w-md h-[90vh] sm:h-[620px] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
-      
-      <!-- Chat Header -->
-      <div class="bg-zinc-900 border-b border-white/10 px-4 py-3.5 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-extrabold">IA</div>
+      <div class="px-4 py-3.5 bg-zinc-900 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-xs">IA</div>
           <div>
-            <h4 class="font-bold text-white text-sm" id="chatShopTitle">Assistant ABIDJAN STYLE</h4>
-            <p class="text-[11px] text-emerald-400" id="typingStatus">En ligne • Répond en 1 sec</p>
+            <p id="chatBrandName" class="font-bold text-sm">Assistant ABIDJAN STYLE SHOP</p>
+            <p class="text-[11px] text-emerald-400">En ligne • Réponse courtoise & instantanée</p>
           </div>
         </div>
-        <button onclick="toggleChat(false)" class="p-2 rounded-full bg-white/5 hover:bg-white/10 text-gray-300">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button onclick="closeChat()" class="p-1.5 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Messages -->
-      <div id="chatBox" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
+      <div id="chatBox" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
-      <!-- Suggestions rapides -->
-      <div class="px-3 py-2 bg-zinc-900/60 border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar">
-        <button onclick="quickMsg('Montre la vidéo des sneakers')" class="shrink-0 text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 px-3 py-1.5 rounded-full">🎥 Vidéo Sneakers</button>
-        <button onclick="quickMsg('Photo de l\'ensemble lin')" class="shrink-0 text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 px-3 py-1.5 rounded-full">📸 Photo Ensemble</button>
-        <button onclick="quickMsg('Tarif livraison Yopougon et Cocody')" class="shrink-0 text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 px-3 py-1.5 rounded-full">🛵 Frais livraison</button>
-        <button onclick="quickMsg('Comment on paie ? Wave ou Cash ?')" class="shrink-0 text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 px-3 py-1.5 rounded-full">💳 Paiement</button>
+      <!-- Raccourcis rapides -->
+      <div class="px-3 py-2 bg-zinc-900/60 border-t border-white/5 flex gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="sendQuick('Bonjour, quels sont vos articles disponibles ?')" class="px-3 py-1 rounded-full bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 whitespace-nowrap">Articles dispo</button>
+        <button onclick="sendQuick('Frais de livraison à Cocody et Yopougon ?')" class="px-3 py-1 rounded-full bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 whitespace-nowrap">Livraison Abidjan</button>
+        <button onclick="sendQuick('Comment se passe le paiement ?')" class="px-3 py-1 rounded-full bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 whitespace-nowrap">Paiement</button>
       </div>
 
-      <!-- Input -->
-      <form id="chatForm" class="p-3 bg-zinc-900 border-t border-white/10 flex gap-2">
-        <input id="chatInput" type="text" placeholder="Écrivez (ex: prix sac, livraison Angré...)" class="flex-1 bg-black/70 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500" />
-        <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-4 rounded-xl flex items-center justify-center transition">
+      <form id="chatForm" class="p-3 bg-zinc-900 border-t border-white/10 flex items-center gap-2">
+        <input id="chatInput" type="text" placeholder="Écrivez votre message (ex: bonjour, prix survêtement...)" class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500" />
+        <button type="submit" class="p-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">
           <i data-lucide="send" class="w-4 h-4"></i>
         </button>
       </form>
     </div>
   </div>
 
-  <script>
-    let SHOP_NAME = "ABIDJAN STYLE SHOP";
-    let WHATSAPP_NUMBER = "2250502492782";
-    let lastProductContext = null;
+  <!-- Modal Personnalisation -->
+  <div id="configModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-zinc-900 border border-white/10 rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">Personnaliser la démo</h3>
+        <button onclick="closeConfigModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Nom de la boutique</label>
+          <input id="cfgShopName" type="text" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Numéro WhatsApp (avec indicatif, ex: 2250700000000)</label>
+          <input id="cfgWhatsapp" type="text" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfigModal()" class="px-3.5 py-2 rounded-xl bg-zinc-800 text-xs font-semibold">Annuler</button>
+        <button onclick="saveConfig()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-bold">Enregistrer</button>
+      </div>
+    </div>
+  </div>
 
-    const ZONES = [
-      { name: "Yopougon", fee: 1000 },
-      { name: "Adjamé / Plateau", fee: 1500 },
-      { name: "Cocody / Angré / Riviera", fee: 1500 },
-      { name: "Marcory / Koumassi / Treichville", fee: 1500 },
-      { name: "Abobo / Anyama", fee: 2000 },
-      { name: "Port-Bouët / Gonzagueville", fee: 2000 },
-      { name: "Bingerville", fee: 2500 },
-      { name: "Grand-Bassam", fee: 3000 }
-    ];
+  <script>
+    let state = {
+      shopName: "ABIDJAN STYLE SHOP",
+      whatsapp: "2250700000000"
+    };
 
     const PRODUCTS = [
       {
-        id: "ensemble",
-        name: "Ensemble Lin Premium",
-        price: 18000,
-        sizes: ["M", "L", "XL", "XXL"],
-        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=80",
-        video: "https://assets.mixkit.co/videos/preview/mixkit-man-adjusting-his-suit-jacket-34421-large.mp4",
-        desc: "Tissu lin respirant coupe moderne, idéal pour Abidjan."
+        id: "casquette-street",
+        name: "Casquette Streetwear Brodé",
+        price: 8000,
+        variants: ["Noir", "Gris Anthracite", "Vert Forêt"],
+        image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600"
       },
       {
-        id: "sneakers",
-        name: "Sneakers Air Runner",
+        id: "survetement-urbain",
+        name: "Ensemble Survêtement Urbain",
         price: 22000,
-        sizes: ["40", "41", "42", "43", "44", "45"],
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
-        video: "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-person-tying-running-shoes-42466-large.mp4",
-        desc: "Semelle ultra-légère amortissante, confort quotidien."
+        variants: ["M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600"
       },
       {
-        id: "sac",
-        name: "Sac Matelassé Chic",
-        price: 15000,
-        sizes: ["Noir", "Marron", "Beige"],
-        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
-        video: "https://assets.mixkit.co/videos/preview/mixkit-woman-walking-with-a-leather-handbag-41573-large.mp4",
-        desc: "Finition cuir grainé avec chaîne dorée, livré en coffret."
+        id: "sneakers-runner",
+        name: "Sneakers Runner Cuir & Mesh",
+        price: 25000,
+        variants: ["41", "42", "43", "44"],
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+      },
+      {
+        id: "sacoche-crossbody",
+        name: "Sacoche Bandoulière Compacte",
+        price: 12000,
+        variants: ["Noir Mat", "Olive"],
+        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
       }
     ];
 
-    function formatCFA(n) {
+    const DELIVERY_FEES = {
+      "plateau": 1000,
+      "marcory": 1500,
+      "treichville": 1500,
+      "koumassi": 1500,
+      "cocody": 2000,
+      "angre": 2000,
+      "yopougon": 2500,
+      "abobo": 2500,
+      "port-bouet": 2500
+    };
+
+    function formatFCFA(n) {
       return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
     }
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
       grid.innerHTML = PRODUCTS.map((p, idx) => `
-        <div class="bg-zinc-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="relative h-52 bg-black">
-              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
-              <span class="absolute top-3 left-3 bg-black/75 backdrop-blur-md text-emerald-400 text-[11px] font-bold px-2.5 py-1 rounded-full">En stock</span>
-              <button onclick="askProductMedia('${p.id}')" class="absolute bottom-3 right-3 bg-black/80 hover:bg-amber-500 hover:text-black text-white text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1 transition">
-                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Voir vidéo IA
-              </button>
-            </div>
-            <div class="p-4">
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="font-extrabold text-white text-base">${p.name}</h3>
-                <span class="font-extrabold text-amber-400 text-sm shrink-0">${formatCFA(p.price)}</span>
-              </div>
-              <p class="text-xs text-gray-400 mt-1">${p.desc}</p>
-
-              <div class="mt-3 space-y-2">
-                <div>
-                  <label class="text-[11px] text-gray-400 block mb-1">Taille / Variante :</label>
-                  <select id="size-${idx}" onchange="updateCardTotal(${idx})" class="w-full bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                    ${p.sizes.map(s => `<option value="${s}">${s}</option>`).join("")}
-                  </select>
-                </div>
-                <div>
-                  <label class="text-[11px] text-gray-400 block mb-1">Commune de livraison :</label>
-                  <select id="zone-${idx}" onchange="updateCardTotal(${idx})" class="w-full bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                    ${ZONES.map((z, zi) => `<option value="${zi}">${z.name} (+${formatCFA(z.fee)})</option>`).join("")}
-                  </select>
-                </div>
-              </div>
-            </div>
+        <div class="rounded-2xl bg-zinc-900 border border-white/10 overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-zinc-950 overflow-hidden">
+            <img src="${p.image}" alt="${p.name}" loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600'"
+              class="w-full h-full object-cover" />
           </div>
-
-          <div class="p-4 pt-0">
-            <div class="flex items-center justify-between text-xs bg-black/40 px-3 py-2 rounded-lg mb-2.5">
-              <span class="text-gray-400">Total à payer :</span>
-              <span class="font-extrabold text-white" id="total-${idx}">${formatCFA(p.price + ZONES[0].fee)}</span>
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-bold text-sm sm:text-base leading-snug">${p.name}</h3>
+              <p class="text-emerald-400 font-extrabold text-sm mt-1">${formatFCFA(p.price)}</p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                ${p.variants.map((v, i) => `
+                  <button type="button" onclick="selectVariant(this, ${idx})"
+                    class="var-btn-${idx} px-2.5 py-1 rounded-lg text-xs border ${i === 0 ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300 font-semibold' : 'bg-zinc-950 border-white/10 text-zinc-400'}">
+                    ${v}
+                  </button>
+                `).join("")}
+              </div>
             </div>
-            <button onclick="orderFromCard(${idx})" class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i> Commander sur WhatsApp
+            <button onclick="orderProduct(${idx})" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Commander sur WhatsApp</span>
             </button>
           </div>
         </div>
@@ -295,192 +227,161 @@
       lucide.createIcons();
     }
 
-    function updateCardTotal(idx) {
+    const selectedVariants = { 0: "Noir", 1: "M", 2: "41", 3: "Noir Mat" };
+
+    function selectVariant(btn, idx) {
+      document.querySelectorAll(`.var-btn-${idx}`).forEach(b => {
+        b.className = `var-btn-${idx} px-2.5 py-1 rounded-lg text-xs border bg-zinc-950 border-white/10 text-zinc-400`;
+      });
+      btn.className = `var-btn-${idx} px-2.5 py-1 rounded-lg text-xs border bg-emerald-500/20 border-emerald-500 text-emerald-300 font-semibold`;
+      selectedVariants[idx] = btn.textContent.trim();
+    }
+
+    function orderProduct(idx) {
       const p = PRODUCTS[idx];
-      const zIdx = document.getElementById(`zone-${idx}`).value;
-      const total = p.price + ZONES[zIdx].fee;
-      document.getElementById(`total-${idx}`).textContent = formatCFA(total);
+      const variant = selectedVariants[idx] || p.variants[0];
+      const msg = encodeURIComponent(
+        `Bonjour ${state.shopName} 👋 Je souhaite commander : ${p.name} (${variant}) à ${formatFCFA(p.price)}. Quelle est la livraison pour ma commune à Abidjan ?`
+      );
+      window.open(`https://wa.me/${state.whatsapp}?text=${msg}`, "_blank");
     }
 
-    function orderFromCard(idx) {
-      const p = PRODUCTS[idx];
-      const size = document.getElementById(`size-${idx}`).value;
-      const z = ZONES[document.getElementById(`zone-${idx}`).value];
-      const total = p.price + z.fee;
-      const msg = `Bonjour ${SHOP_NAME}, je souhaite commander :\n• Article : ${p.name} (${size})\n• Prix article : ${formatCFA(p.price)}\n• Livraison (${z.name}) : ${formatCFA(z.fee)}\n• Total : ${formatCFA(total)}\nMerci de me confirmer l'heure de passage du livreur.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    function askProductMedia(prodId) {
-      const p = PRODUCTS.find(x => x.id === prodId);
-      lastProductContext = p;
-      toggleChat(true);
-      quickMsg(`Je veux voir la vidéo et les détails de : ${p.name}`);
-    }
-
-    function updateROI() {
-      const val = parseInt(document.getElementById("msgSlider").value, 10);
-      document.getElementById("msgCountLabel").textContent = `${val} messages / jour`;
-      document.getElementById("hoursSaved").textContent = `${val} h`;
-      document.getElementById("salesSaved").textContent = `+${Math.round(val * 0.6)} ventes`;
-    }
-
-    function openDemoCustomModal() {
-      document.getElementById("customModal").classList.remove("hidden");
-    }
-    function closeDemoCustomModal() {
-      document.getElementById("customModal").classList.add("hidden");
-    }
-    function applyCustomShop() {
-      const nameVal = document.getElementById("customShopInput").value.trim();
-      const phoneVal = document.getElementById("customPhoneInput").value.replace(/\D/g, "");
-      if (nameVal) {
-        SHOP_NAME = nameVal.toUpperCase();
-        document.getElementById("shopNameHeader").textContent = SHOP_NAME;
-        document.getElementById("chatShopTitle").textContent = `Assistant ${SHOP_NAME}`;
-        document.getElementById("shopInitials").textContent = SHOP_NAME.slice(0, 2);
-      }
-      if (phoneVal.length >= 8) {
-        WHATSAPP_NUMBER = phoneVal;
-      }
-      closeDemoCustomModal();
-      toggleChat(true);
-      addBubble(`Bonjour ! La démo est maintenant configurée pour *${SHOP_NAME}*. Testez une question client ci-dessous !`, false);
-    }
-
-    function toggleChat(open) {
-      const drawer = document.getElementById("chatDrawer");
-      if (open) {
-        drawer.classList.remove("hidden");
-        if (document.getElementById("chatBox").children.length === 0) {
-          addBubble(`Bienvenue chez ${SHOP_NAME} ! 👋 Je suis votre assistant disponible 24h/24.\n\nDemandez-moi une photo, une vidéo réelle d'un article ou le tarif de livraison dans votre commune.`, false);
-        }
-      } else {
-        drawer.classList.add("hidden");
-      }
-    }
-
-    function addBubble(text, isUser, extra = {}) {
+    function openChat(initialMsg = null) {
+      document.getElementById("chatModal").classList.remove("hidden");
       const box = document.getElementById("chatBox");
-      const wrap = document.createElement("div");
-      wrap.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
+      if (box.children.length === 0) {
+        addBubble("bot", `Bonjour et bienvenue chez *${state.shopName}* 👋✨\n\nJe suis ravi de vous accompagner. Vous pouvez me demander nos articles (casquette, survêtement, sneakers, sacoche), vérifier la livraison dans votre commune ou me poser vos questions en toute simplicité.`);
+      }
+      if (initialMsg) {
+        sendQuick(initialMsg);
+      }
+      lucide.createIcons();
+    }
+
+    function closeChat() {
+      document.getElementById("chatModal").classList.add("hidden");
+    }
+
+    function addBubble(sender, text, extra = {}) {
+      const box = document.getElementById("chatBox");
+      const isUser = sender === "user";
+      const formattedText = text
+        .replace(/\*(.*?)\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
 
       let mediaHTML = "";
       if (extra.imageUrl) {
-        mediaHTML += `<img src="${extra.imageUrl}" class="rounded-xl mt-2 w-full max-h-44 object-cover border border-white/10" />`;
-      }
-      if (extra.videoUrl) {
-        mediaHTML += `<video src="${extra.videoUrl}" controls autoplay muted playsinline class="rounded-xl mt-2 w-full max-h-44 object-cover border border-white/10"></video>`;
-      }
-      if (extra.waText) {
-        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(extra.waText)}`;
-        mediaHTML += `<a href="${waLink}" target="_blank" class="mt-2.5 w-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">📲 Finaliser sur WhatsApp</a>`;
+        mediaHTML += `<img src="${extra.imageUrl}" alt="Aperçu article" onerror="this.style.display='none'" class="rounded-xl mt-2 w-full max-h-44 object-cover border border-white/10" />`;
       }
 
-      wrap.innerHTML = `
-        <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 ${isUser ? "bg-amber-500 text-black font-semibold" : "bg-zinc-900 border border-white/10 text-gray-100"} whitespace-pre-line leading-relaxed">
-          ${text}
+      const bubble = document.createElement("div");
+      bubble.className = `flex ${isUser ? "justify-end" : "justify-start"}`;
+      bubble.innerHTML = `
+        <div class="max-w-[84%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+          isUser
+            ? "bg-amber-500 text-zinc-950 font-medium rounded-br-sm"
+            : "bg-zinc-900 border border-white/10 text-zinc-100 rounded-bl-sm"
+        }">
+          <div>${formattedText}</div>
           ${mediaHTML}
         </div>
       `;
-      box.appendChild(wrap);
+      box.appendChild(bubble);
       box.scrollTop = box.scrollHeight;
     }
 
-    function getSmartResponse(raw) {
-      const q = raw.toLowerCase();
+    function smartReply(rawText) {
+      const cleanRaw = (rawText || "").trim();
+      const q = cleanRaw.toLowerCase().replace(/[^a-zàâäéèêëïîôùûüÿç0-9\s-]/gi, " ").replace(/\s+/g, " ").trim();
 
-      // Détection produit
-      let prod = lastProductContext;
-      if (q.includes("sneaker") || q.includes("chaussure") || q.includes("basket") || q.includes("air")) prod = PRODUCTS[1];
-      else if (q.includes("ensemble") || q.includes("lin") || q.includes("habit") || q.includes("tenue")) prod = PRODUCTS[0];
-      else if (q.includes("sac") || q.includes("femme") || q.includes("matelass")) prod = PRODUCTS[2];
-      if (prod) lastProductContext = prod;
-
-      // Détection commune
-      const matchedZone = ZONES.find(z => z.name.toLowerCase().split(" / ").some(part => q.includes(part.slice(0, 5))));
-
-      // Cas 1 : Demande de vidéo ou photo
-      if (q.includes("video") || q.includes("vidéo") || q.includes("photo") || q.includes("image") || q.includes("voir")) {
-        const target = prod || PRODUCTS[1];
-        lastProductContext = target;
+      if (!q) {
         return {
-          text: `Voici l'aperçu réel de notre *${target.name}* (${formatCFA(target.price)}).\nTailles/variantes dispo : ${target.sizes.join(", ")}.\n\nDans quelle commune souhaitez-vous être livré ?`,
-          imageUrl: q.includes("photo") && !q.includes("vid") ? target.image : null,
-          videoUrl: !q.includes("photo") || q.includes("vid") ? target.video : null,
-          waText: `Bonjour ${SHOP_NAME}, je suis intéressé par : ${target.name} (${formatCFA(target.price)}).`
+          text: `Je vous écoute avec attention 😊 Dites-moi ce que vous recherchez chez *${state.shopName}* (un article, un tarif de livraison à Abidjan ou une info commande).`
         };
       }
 
-      // Cas 2 : Demande de livraison + commune précise
-      if (matchedZone) {
-        if (prod) {
-          const total = prod.price + matchedZone.fee;
+      if (/^(merci|mrc|grand merci|parfait|nickel|top|super|ok|okay|daccord|d accord|compris)\b/.test(q) && q.length <= 50) {
+        return {
+          text: `Avec grand plaisir 😊 C'est noté ! Si vous avez besoin d'un autre renseignement ou d'un coup de main pour votre commande chez *${state.shopName}*, je reste juste là.`
+        };
+      }
+
+      if (/^(bonjour|bonsoir|salut|slt|coucou|bsr|bjr|hello|hi|ca va|ça va|cv|comment allez vous|comment ca va)\b/.test(q)) {
+        return {
+          text: `Bonjour et bienvenue chez *${state.shopName}* 👋✨\n\nJe vais très bien, merci de demander ! Comment puis-je vous aider aujourd'hui ? Nous avons :\n• *Casquette Streetwear Brodé* (8 000 FCFA)\n• *Ensemble Survêtement Urbain* (22 000 FCFA)\n• *Sneakers Runner Cuir & Mesh* (25 000 FCFA)\n• *Sacoche Bandoulière Compacte* (12 000 FCFA)`
+        };
+      }
+
+      for (const [commune, fee] of Object.entries(DELIVERY_FEES)) {
+        if (q.includes(commune)) {
+          const label = commune.charAt(0).toUpperCase() + commune.slice(1);
           return {
-            text: `Livraison vers *${matchedZone.name}* : ${formatCFA(matchedZone.fee)} (en moins de 24h).\n\nRécapitulatif pour *${prod.name}* :\n• Article : ${formatCFA(prod.price)}\n• Livraison : ${formatCFA(matchedZone.fee)}\n• Total : *${formatCFA(total)}*`,
-            waText: `Bonjour ${SHOP_NAME}, je commande : ${prod.name} + Livraison ${matchedZone.name}. Total : ${formatCFA(total)}.`
+            text: `Pour une livraison vers *${label}*, comptez environ *${formatFCFA(fee)}* avec *${state.shopName}* 🛵\n\nSouhaitez-vous qu'on prépare votre commande sur WhatsApp ?`
           };
         }
+      }
+
+      const matched = PRODUCTS.find(p =>
+        q.includes(p.id.split("-")[0]) ||
+        p.name.toLowerCase().split(" ").some(word => word.length > 4 && q.includes(word))
+      );
+
+      if (matched) {
         return {
-          text: `La livraison vers *${matchedZone.name}* coûte *${formatCFA(matchedZone.fee)}* (paiement à la livraison possible).\nQuel article du catalogue vous intéresse ?`
+          text: `Très bon choix 😊 Notre *${matched.name}* est disponible à *${formatFCFA(matched.price)}*.\n\nOptions / tailles en stock : *${matched.variants.join(", ")}*. Quelle option vous intéresse ?`,
+          imageUrl: matched.image
         };
       }
 
-      // Cas 3 : Tarifs généraux livraison
-      if (q.includes("livraison") || q.includes("tarif") || q.includes("frais") || q.includes("commune")) {
+      if (/\b(paiement|payer|wave|orange|mtn|moov|espece|especes|livraison|fiable|fiabilite|arnaque)\b/.test(q)) {
         return {
-          text: `Nos tarifs de livraison à Abidjan :\n• Yopougon : 1 000 FCFA\n• Cocody, Marcory, Koumassi, Treichville, Adjamé, Plateau : 1 500 FCFA\n• Abobo, Port-Bouët : 2 000 FCFA\n• Bingerville : 2 500 FCFA | Bassam : 3 000 FCFA\n\nIndiquez votre commune pour calculer votre total !`
-        };
-      }
-
-      // Cas 4 : Paiement / dernier prix
-      if (q.includes("paie") || q.includes("wave") || q.includes("orange") || q.includes("cash") || q.includes("prix")) {
-        return {
-          text: `Nos prix sont fixes et étudiés au plus juste.\n\nModes de paiement acceptés :\n✅ Cash à la livraison (vous vérifiez le colis avant de payer)\n✅ Wave / Orange Money / MTN MoMo\n\nQuel article souhaitez-vous réserver ?`
-        };
-      }
-
-      // Cas 5 : Produit identifié sans mot-clé précis
-      if (prod) {
-        return {
-          text: `Le *${prod.name}* est bien disponible à *${formatCFA(prod.price)}*.\nVariantes en stock : ${prod.sizes.join(", ")}.\n\nVoulez-vous voir la vidéo réelle ou commander directement ?`,
-          imageUrl: prod.image,
-          waText: `Bonjour ${SHOP_NAME}, je souhaite commander le ${prod.name} (${formatCFA(prod.price)}).`
+          text: `Bien volontiers 😊 Chez *${state.shopName}*, la livraison se fait sur Abidjan (généralement entre 1 000 et 2 500 FCFA selon la commune), avec un suivi simple sur WhatsApp.\n\nDans quelle commune vous trouvez-vous ?`
         };
       }
 
       return {
-        text: `Je peux vous montrer nos articles en stock :\n1️⃣ Ensemble Lin Premium (18 000 FCFA)\n2️⃣ Sneakers Air Runner (22 000 FCFA)\n3️⃣ Sac Matelassé Chic (15 000 FCFA)\n\nÉcrivez le nom d'un article ou votre commune de livraison !`
+        text: `Merci pour votre message 🙏 Je n'ai pas trouvé d'information précise sur *"${cleanRaw}"* dans ce catalogue démo, mais je suis là pour vous orienter.\n\nVous pouvez me demander nos *articles*, la *livraison* dans une commune d'Abidjan ou le *paiement*.`
       };
     }
 
-    function quickMsg(text) {
-      document.getElementById("chatInput").value = text;
-      document.getElementById("chatForm").dispatchEvent(new Event("submit"));
+    function sendQuick(msg) {
+      addBubble("user", msg);
+      setTimeout(() => {
+        const res = smartReply(msg);
+        addBubble("bot", res.text, res);
+      }, 350);
     }
 
     document.getElementById("chatForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("chatInput");
-      const text = input.value.trim();
-      if (!text) return;
-
-      addBubble(text, true);
+      const val = input.value.trim();
+      if (!val) return;
       input.value = "";
-
-      const status = document.getElementById("typingStatus");
-      status.textContent = "En train d'écrire...";
-
-      setTimeout(() => {
-        const res = getSmartResponse(text);
-        addBubble(res.text, false, {
-          imageUrl: res.imageUrl,
-          videoUrl: res.videoUrl,
-          waText: res.waText
-        });
-        status.textContent = "En ligne • Répond en 1 sec";
-      }, 450);
+      sendQuick(val);
     });
+
+    function openConfigModal() {
+      document.getElementById("cfgShopName").value = state.shopName;
+      document.getElementById("cfgWhatsapp").value = state.whatsapp;
+      document.getElementById("configModal").classList.remove("hidden");
+    }
+
+    function closeConfigModal() {
+      document.getElementById("configModal").classList.add("hidden");
+    }
+
+    function saveConfig() {
+      const name = document.getElementById("cfgShopName").value.trim();
+      const wa = document.getElementById("cfgWhatsapp").value.replace(/\D/g, "");
+      if (name) state.shopName = name;
+      if (wa) state.whatsapp = wa;
+
+      document.getElementById("brandTitle").textContent = state.shopName;
+      document.getElementById("heroBrandName").textContent = state.shopName;
+      document.getElementById("chatBrandName").textContent = "Assistant " + state.shopName;
+      closeConfigModal();
+    }
 
     renderProducts();
     lucide.createIcons();
